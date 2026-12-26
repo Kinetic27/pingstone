@@ -1,0 +1,54 @@
+{
+  "ping.danger": {
+    "subtitle": "subtitles.mcping.danger",
+    "sounds": ["mcping:danger"]
+  },
+  "ping.resource": {
+    "subtitle": "subtitles.mcping.resource",
+    "sounds": ["mcping:resource"]
+  },
+  "ping.on_my_way": {
+    "subtitle": "subtitles.mcping.on_my_way",
+    "sounds": ["mcping:on_my_way"]
+  },
+  "ping.attack": {
+    "subtitle": "subtitles.mcping.attack",
+    "sounds": ["mcping:attack"]
+  },
+  "ping.help": {
+    "subtitle": "subtitles.mcping.help",
+    "sounds": ["mcping:help"]
+  },
+  "ping.gather": {
+    "subtitle": "subtitles.mcping.gather",
+    "sounds": ["mcping:gather"]
+  },
+  "ping.question": {
+    "subtitle": "subtitles.mcping.question",
+    "sounds": ["mcping:question"]
+  },
+  "ping.monster": {
+    "subtitle": "subtitles.mcping.monster",
+    "sounds": ["mcping:monster"]
+  },
+  "ping.retreat": {
+    "subtitle": "subtitles.mcping.retreat",
+    "sounds": ["mcping:retreat"]
+  },
+  "ping.push": {
+    "subtitle": "subtitles.mcping.push",
+    "sounds": ["mcping:push"]
+  },
+  "ping.defend": {
+    "subtitle": "subtitles.mcping.defend",
+    "sounds": ["mcping:defend"]
+  },
+  "ping.bait": {
+    "subtitle": "subtitles.mcping.bait",
+    "sounds": ["mcping:bait"]
+  },
+  "ping.generic": {
+    "subtitle": "subtitles.mcping.generic",
+    "sounds": ["mcping:generic"]
+  }
+}

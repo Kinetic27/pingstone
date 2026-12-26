@@ -1,0 +1,86 @@
+<p align="center">
+  <img src="media/pingstone.png" width="100%" alt="Pingstone — 좌표 대신, 핑 한 번. Z로 핑, F9로 설정">
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/Kinetic27/pingstone/releases/download/v2.1.1/pingstone-26.4.1-2.1.1.jar">Pingstone 2.1.1 다운로드 (.jar)</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/Kinetic27/pingstone/releases/latest">최신 릴리스</a>
+  &nbsp; · &nbsp; <a href="https://files.minecraftforge.net/net/minecraftforge/forge/index_26.4.1.html">Forge 설치</a>
+</p>
+
+**핑스톤**은 마인크래프트에서 친구에게 위치와 의도를 함께 보내는 모드입니다. 다이아몬드 광석을 조준하고 <kbd>Z</kbd>를 누른 채 오른쪽 위로 마우스를 옮겨 보세요. 키를 놓으면 친구 화면에 **자원 발견** 마커와 함께 광석 이름, 보낸 사람, 거리가 표시됩니다.
+
+<p align="center">
+  <img width="49%" src="media/wheel.png" alt="보내는 화면: 8방향 휠에서 자원 발견 선택">
+  <img width="49%" src="media/received.png" alt="친구 화면: 다이아몬드 광석 위에 보낸 사람과 거리 표시">
+  <br>
+  <sub>같은 핑을 한국어로 보내고 영어로 받은 실제 플레이 화면입니다.</sub>
+</p>
+
+## 친구와 같이 설치하기
+
+**Minecraft Java 26.4.1** · **Forge 68.0.2** · **Java 25**
+
+1. 서버와 친구들 모두 같은 Minecraft 버전과 [Forge](https://files.minecraftforge.net/net/minecraftforge/forge/index_26.4.1.html)를 준비합니다.
+2. 게임과 서버를 종료한 뒤 [릴리스](https://github.com/Kinetic27/pingstone/releases/latest)에서 **`.jar` 파일**을 받습니다. `Source code` 압축 파일은 설치용이 아닙니다.
+3. **서버와 모든 플레이어**의 `mods/` 폴더에 같은 JAR을 하나씩 넣습니다. LAN도 방장과 참가자 모두 설치합니다. 기존 `mc_ping-*.jar`나 이전 `pingstone-*.jar`는 먼저 빼 주세요.
+4. 게임을 실행해 **모드 → Pingstone**을 확인하고 같은 월드에 접속합니다. 친구가 보이는 곳에 <kbd>Z</kbd>를 짧게 눌러 첫 핑을 보내 보세요.
+
+CurseForge 앱에서는 해당 프로필의 `⋮` → **폴더 열기**로 `mods/`를 찾을 수 있습니다.
+
+## 키 지정
+
+| 조작 | 동작 |
+| --- | --- |
+| <kbd>Z</kbd> 짧게 | 조준한 위치에 일반 핑 |
+| <kbd>Z</kbd> 누른 채 마우스 이동 → 키 놓기 | 선택한 방향의 핑 전송 |
+| 휠에서 클릭 또는 <kbd>Esc</kbd> | 전송 취소 |
+| <kbd>F9</kbd> | 표시·소리·핑 휠·서버 설정 |
+
+키를 바꾸려면 **설정 → 조작 → 키 지정**에서 **Pingstone** 항목을 찾으세요. 기본 게임에서는 목록 맨 아래에 있습니다.
+
+> **MC Ping 2.1.0에서 업데이트했다면** 친구 창과 같은 <kbd>O</kbd>가 남아 있을 수 있습니다. **핑 설정 열기** 오른쪽의 **초기화**만 누르고 **완료**를 선택하세요. 이 항목만 <kbd>F9</kbd>로 돌아오고 다른 키는 유지됩니다.
+
+<p align="center"><img src="media/keys.png" alt="Pingstone 키 지정: 핑 설정 열기 F9, 핑 휠 열기 Z"></p>
+
+## 내 화면과 소리
+
+- **대상 표시** — 최대 128블록까지 조준합니다. 블록에는 이름과 아이템 아이콘이 뜨고, 움직이는 대상은 보이는 동안 따라갑니다. 대상이 가려지면 마지막으로 보인 위치에 핀이 남습니다.
+- **핑 휠** — 위험, 자원 발견, 가는 중, 공격, 도움 요청, 여기 모여, 물음표, 몬스터 발견이 기본입니다. 바꿀 방향을 누른 뒤 후퇴·전진·방어·유인을 포함한 12개 중 하나를 고르세요. 가운데는 일반 핑입니다.
+- **개인 설정** — 마커 크기·불투명도·표시 시간과 화면 밖 표시를 조정할 수 있습니다. 일반 핑을 포함한 13종의 효과음을 미리 듣고 각각 음량을 바꿀 수 있습니다.
+
+<details>
+<summary><strong>F9 설정 화면 네 개 보기</strong></summary>
+
+![표시, 소리, 핑 휠, 서버 탭의 실제 화면](media/settings.png)
+
+**저장**해야 적용됩니다. **기본값**은 현재 탭만 되돌리고, **취소** 또는 <kbd>Esc</kbd>는 저장하지 않고 닫습니다. 모드 목록의 **Pingstone → 설정**으로도 열 수 있습니다.
+
+</details>
+
+## 서버장 설정
+
+월드에 접속해 <kbd>F9</kbd> → **서버**를 엽니다. 월드 주인 또는 권한 레벨 4의 OP만 바꿀 수 있고, 다른 플레이어는 현재 값을 볼 수 있습니다.
+
+| 항목 | 처음 설치했을 때 | 동작 |
+| --- | --- | --- |
+| 전파 반경 | 500블록 | 같은 차원에서 핑 위치를 기준으로 16~4096블록 |
+| 팀 전용 | 꺼짐 | 켜면 같은 `/team` 구성원에게만 공유. 무소속은 본인만 표시 |
+| 기본 쿨타임 | 0틱 | 플레이어별 전송 간격, 0~200틱 |
+| 연타 제한 | 꺼짐 | 켜면 5초 안에 6번 보낸 사람만 5초간 추가 전송 제한 |
+
+<details>
+<summary><strong>설정 파일과 소스 빌드</strong></summary>
+
+이전 설정을 그대로 쓰도록 내부 모드 ID는 `mcping`입니다. 개인 설정은 `config/mcping-client.toml`, 서버 설정은 월드별 `serverconfig/mcping-server.toml`, 단축키는 게임의 `options.txt`에 저장됩니다.
+
+JDK 25에서 `./gradlew test build`를 실행합니다. Windows에서는 `gradlew.bat test build`를 사용하세요. 결과물은 `build/libs/`에 생성됩니다.
+
+게임용 이미지와 효과음은 이미 소스에 포함되어 있습니다. 직접 만들 때만 `tools/draw_icons.py`, `tools/draw_wheel.py`에 Pycairo가 필요합니다. `tools/draw_sounds.py`는 Python과 FFmpeg의 `libvorbis`로 효과음을 합성하며 기존 파일을 덮어쓰지 않습니다.
+
+</details>
+
+---
+
+Pingstone은 Mojang이나 Microsoft가 제작하거나 승인한 공식 Minecraft 제품이 아닙니다.<br>
+Pingstone © Kinetic27 · All Rights Reserved · [Minecraft Forge 라이선스](licenses/MinecraftForge.txt)

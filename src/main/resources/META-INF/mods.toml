@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="mcping"
+version="2.1.1"
+displayName="Pingstone"
+authors="kinetic27"
+displayURL="https://github.com/Kinetic27/pingstone"
+logoFile="pingstone.png"
+description='''Mark blocks, creatures and meeting points for your teammates. Tap Z to ping, hold Z for the wheel, or press F9 for settings. Rebind both keys under Pingstone in Key Binds. Install on the server and every client.'''
+
+[[dependencies.mcping]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68.0.2,69)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.mcping]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1]"
+    ordering="NONE"
+    side="BOTH"

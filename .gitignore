@@ -1,0 +1,41 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# gradle
+build
+.gradle
+
+# other
+eclipse
+run
+run-data
+logs/
+*.log
+.env
+.env.*
+__pycache__/
+
+# Local builds, development sessions and private audio sources
+/.gjc/
+/.ovis/
+/artifacts/
+/HANDOFF.md
+/sounds/
+/tools/convert_sounds.py
+
+# Files from Forge MDK
+forge_README.txt
+forge*changelog.txt
+/changelog.txt
