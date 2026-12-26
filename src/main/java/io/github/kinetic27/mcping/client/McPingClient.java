@@ -43,9 +43,9 @@ public final class McPingClient {
     private static final KeyMapping.Category KEY_CATEGORY = KeyMapping.Category.register(
         Identifier.fromNamespaceAndPath(McPingMod.MODID, "controls")
     );
-    private static final KeyMapping ACTIVATE_KEY = new KeyMapping(
+    static final KeyMapping ACTIVATE_KEY = new KeyMapping(
         "key.mcping.open_wheel", KeyConflictContext.IN_GAME, KeyModifier.NONE,
-        InputConstants.Type.KEYBOARD, InputConstants.KEY_Z, KEY_CATEGORY, 0
+        InputConstants.Type.KEYBOARD, InputConstants.KEY_V, KEY_CATEGORY, 0
     );
     private static final KeyMapping SETTINGS_KEY = new KeyMapping(
         "key.mcping.settings", KeyConflictContext.IN_GAME, KeyModifier.NONE,

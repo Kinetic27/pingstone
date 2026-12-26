@@ -1,7 +1,12 @@
 package io.github.kinetic27.mcping.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.kinetic27.mcping.McPingConfig;
 import io.github.kinetic27.mcping.PingType;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraftforge.client.settings.KeyModifier;
 import net.minecraftforge.common.ForgeConfigSpec.ConfigValue;
 
 import java.util.ArrayList;
@@ -10,7 +15,9 @@ import java.util.List;
 
 /** A screen-local draft. Nothing touches the live config until Save. */
 final class PingPreferences {
-    int size, opacity, durationMs, wheelSize;
+    int size, textSize, boxSize, opacity, durationMs, wheelSize;
+    InputConstants.Key pingKey;
+    KeyModifier pingModifier;
     boolean labels, smart, track, far, selfSound;
     double volume;
     final EnumMap<PingType, Integer> effects = new EnumMap<>(PingType.class);
@@ -24,6 +31,8 @@ final class PingPreferences {
 
     void display(boolean defaults) {
         size = read(McPingConfig.MARKER_SIZE, defaults);
+        textSize = read(McPingConfig.INFO_TEXT_SIZE, defaults);
+        boxSize = read(McPingConfig.INFO_BOX_SIZE, defaults);
         opacity = read(McPingConfig.OPACITY, defaults);
         durationMs = read(McPingConfig.DURATION_MS, defaults);
         labels = read(McPingConfig.SHOW_LABELS, defaults);
@@ -39,9 +48,16 @@ final class PingPreferences {
     }
 
     void wheel(boolean defaults) {
+        var mapping = McPingClient.ACTIVATE_KEY;
+        pingKey = defaults ? mapping.getDefaultKey() : mapping.getKey();
+        pingModifier = defaults ? mapping.getDefaultKeyModifier() : mapping.getKeyModifier();
         wheelSize = read(McPingConfig.WHEEL_SIZE, defaults);
         layout.clear();
         McPingConfig.WHEEL.forEach(slot -> layout.add(read(slot, defaults)));
+    }
+
+    Component pingKeyName() {
+        return pingModifier.getCombinedName(pingKey, pingKey::getDisplayName);
     }
 
     private static <T> T read(ConfigValue<T> setting, boolean defaults) {
@@ -49,11 +65,13 @@ final class PingPreferences {
     }
 
     MarkerStyle style() {
-        return new MarkerStyle(size, opacity, durationMs, labels, smart, track, far);
+        return new MarkerStyle(size, textSize, boxSize, opacity, durationMs, labels, smart, track, far);
     }
 
     void save() {
         McPingConfig.MARKER_SIZE.set(size);
+        McPingConfig.INFO_TEXT_SIZE.set(textSize);
+        McPingConfig.INFO_BOX_SIZE.set(boxSize);
         McPingConfig.OPACITY.set(opacity);
         McPingConfig.DURATION_MS.set(durationMs);
         McPingConfig.SHOW_LABELS.set(labels);
@@ -68,5 +86,11 @@ final class PingPreferences {
             McPingConfig.WHEEL.get(i).set(layout.get(i));
         }
         McPingConfig.CLIENT_SPEC.save();
+        var mapping = McPingClient.ACTIVATE_KEY;
+        if (!mapping.getKey().equals(pingKey) || mapping.getKeyModifier() != pingModifier) {
+            mapping.setKeyModifierAndCode(pingModifier, pingKey);
+            KeyMapping.resetMapping();
+            Minecraft.getInstance().options.save();
+        }
     }
 }

@@ -1,14 +1,15 @@
 <p align="center">
-  <img src="media/pingstone.png" width="100%" alt="Pingstone — 좌표 대신, 핑 한 번. Z로 핑, F9로 설정">
+  <img src="media/pingstone.png" width="100%" alt="Pingstone — 좌표 대신, 핑 한 번. V로 핑, F9로 설정">
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/Kinetic27/pingstone/releases/download/v2.1.2/pingstone-26.4.1-2.1.2.jar">Pingstone 2.1.2 다운로드 (.jar)</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/Kinetic27/pingstone/releases/latest">최신 릴리스</a>
+  <strong><a href="https://github.com/Kinetic27/pingstone/releases/latest">최신 릴리스에서 Pingstone 다운로드 (.jar)</a></strong>
   &nbsp; · &nbsp; <a href="https://files.minecraftforge.net/net/minecraftforge/forge/index_26.4.1.html">Forge 설치</a>
 </p>
 
-**핑스톤**은 마인크래프트에서 친구에게 위치와 의도를 함께 보내는 모드입니다. 다이아몬드 광석을 조준하고 <kbd>Z</kbd>를 누른 채 오른쪽 위로 마우스를 옮겨 보세요. 키를 놓으면 친구 화면에 **자원 발견** 마커와 함께 광석 이름, 보낸 사람, 거리가 표시됩니다.
+**핑스톤**은 마인크래프트에서 친구에게 위치와 의도를 함께 보내는 모드입니다. 다이아몬드 광석을 조준하고 <kbd>V</kbd>를 누른 채 오른쪽 위로 마우스를 옮겨 보세요. 키를 놓으면 친구 화면에 **자원 발견** 마커와 함께 광석 이름, 보낸 사람, 거리가 표시됩니다.
+
+> **버전 안내** — 이 문서는 2.1.3 소스 기준입니다. 2.1.2 이하의 기본 핑 키는 <kbd>Z</kbd>입니다. 떨어진 아이템 핑과 정보 크기 조절은 2.1.3부터 지원합니다.
 
 <p align="center">
   <img width="49%" src="media/wheel.png" alt="보내는 화면: 8방향 휠에서 자원 발견 선택">
@@ -24,7 +25,7 @@
 1. 서버와 친구들 모두 같은 Minecraft 버전과 [Forge](https://files.minecraftforge.net/net/minecraftforge/forge/index_26.4.1.html)를 준비합니다.
 2. 게임과 서버를 종료한 뒤 [릴리스](https://github.com/Kinetic27/pingstone/releases/latest)에서 **`.jar` 파일**을 받습니다. `Source code` 압축 파일은 설치용이 아닙니다.
 3. **서버와 모든 플레이어**의 `mods/` 폴더에 같은 JAR을 하나씩 넣습니다. LAN도 방장과 참가자 모두 설치합니다. 기존 `mc_ping-*.jar`나 이전 `pingstone-*.jar`는 먼저 빼 주세요.
-4. 게임을 실행해 **모드 → Pingstone**을 확인하고 같은 월드에 접속합니다. 친구가 보이는 곳에 <kbd>Z</kbd>를 짧게 눌러 첫 핑을 보내 보세요.
+4. 게임을 실행해 **모드 → Pingstone**을 확인하고 같은 월드에 접속합니다. 친구가 보이는 곳에 <kbd>V</kbd>를 짧게 눌러 첫 핑을 보내 보세요.
 
 CurseForge 앱에서는 해당 프로필의 `⋮` → **폴더 열기**로 `mods/`를 찾을 수 있습니다.
 
@@ -32,22 +33,26 @@ CurseForge 앱에서는 해당 프로필의 `⋮` → **폴더 열기**로 `mods
 
 | 조작 | 동작 |
 | --- | --- |
-| <kbd>Z</kbd> 짧게 | 조준한 위치에 일반 핑 |
-| <kbd>Z</kbd> 누른 채 마우스 이동 → 키 놓기 | 선택한 방향의 핑 전송 |
+| <kbd>V</kbd> 짧게 | 조준한 위치에 일반 핑 |
+| <kbd>V</kbd> 누른 채 마우스 이동 → 키 놓기 | 선택한 방향의 핑 전송 |
 | 휠에서 클릭 또는 <kbd>Esc</kbd> | 전송 취소 |
 | <kbd>F9</kbd> | 표시·소리·핑 휠·서버 설정 |
 
-키를 바꾸려면 **설정 → 조작 → 키 지정**에서 **Pingstone** 항목을 찾으세요. 기본 게임에서는 목록 맨 아래에 있습니다.
+이전에 지정한 키는 업데이트해도 유지됩니다. **<kbd>F9</kbd> → 핑 휠**에서 **기본 키 V** 또는 **할당 해제**를 고른 뒤 **저장**하세요. 핑 키만 바뀌고 휠 배치는 유지됩니다.
+
+다른 키나 마우스 버튼은 **설정 → 조작 → 키 지정 → Pingstone**에서 바꿀 수 있습니다. 키 버튼을 누른 뒤 <kbd>Esc</kbd>를 누르면 해당 키의 할당이 해제됩니다.
 
 > **MC Ping 2.1.0에서 업데이트했다면** 친구 창과 같은 <kbd>O</kbd>가 남아 있을 수 있습니다. **핑 설정 열기** 오른쪽의 **초기화**만 누르고 **완료**를 선택하세요. 이 항목만 <kbd>F9</kbd>로 돌아오고 다른 키는 유지됩니다.
 
-<p align="center"><img src="media/keys.png" alt="Pingstone 키 지정: 핑 설정 열기 F9, 핑 휠 열기 Z"></p>
+<p align="center"><img src="media/keys.png" alt="Pingstone 키 지정: 핑 설정 열기 F9, 핑 휠 열기 V"></p>
 
 ## 내 화면과 소리
 
 - **대상 표시** — 최대 128블록까지 조준합니다. 블록에는 이름과 아이템 아이콘이 뜨고, 움직이는 대상은 보이는 동안 따라갑니다. 대상이 가려지면 마지막으로 보인 위치에 핀이 남습니다.
+- **떨어진 아이템** — 바닥에 떠 있는 아이템을 조준해 핑을 찍으면 화면에서 확인할 수 있는 아이템의 이름과 아이콘이 뜹니다. 여러 개가 겹쳐 있으면 묶음 수량도 표시됩니다. **개체 추적**을 끄면 핑은 처음 위치에 고정됩니다.
 - **핑 휠** — 위험, 자원 발견, 가는 중, 공격, 도움 요청, 여기 모여, 물음표, 몬스터 발견이 기본입니다. 바꿀 방향을 누른 뒤 후퇴·전진·방어·유인을 포함한 12개 중 하나를 고르세요. 가운데는 일반 핑입니다.
-- **개인 설정** — 마커 크기·불투명도·표시 시간과 화면 밖 표시를 조정할 수 있습니다. 일반 핑을 포함한 13종의 효과음을 미리 듣고 각각 음량을 바꿀 수 있습니다.
+- **표시 설정** — <kbd>F9</kbd> → **표시**에서 마커, 정보 글자, 정보 상자 크기를 각각 60~150%로 조절하세요. **정보 글자 크기**는 대상 이름과 보낸 사람·거리에, **정보 상자 크기**는 아이템 아이콘과 배경 여백에 적용됩니다. 불투명도·표시 시간과 화면 밖 표시도 조정할 수 있습니다.
+- **소리 설정** — 일반 핑을 포함한 13종의 효과음을 미리 듣고 각각 음량을 바꿀 수 있습니다.
 
 <details>
 <summary><strong>F9 설정 화면 네 개 보기</strong></summary>
@@ -60,7 +65,7 @@ CurseForge 앱에서는 해당 프로필의 `⋮` → **폴더 열기**로 `mods
 
 ### 소리만 바꾸기
 
-**Clear**는 인공 잔향 없이 맑고 또렷하게 만든 핑 효과음 13종입니다. **2.1.2에는 기본으로 들어 있어 ZIP을 받을 필요가 없습니다.** 다른 핑 사운드팩을 사용 중이라면 먼저 꺼 주세요.
+**Clear**는 인공 잔향 없이 맑고 또렷하게 만든 핑 효과음 13종입니다. **2.1.2부터 기본으로 들어 있어 ZIP을 받을 필요가 없습니다.** 다른 핑 사운드팩을 사용 중이라면 먼저 꺼 주세요.
 
 **2.1.1을 그대로 쓰는 경우** [Pingstone-Clear.zip](https://github.com/Kinetic27/pingstone/releases/download/v2.1.2/Pingstone-Clear.zip)을 받아 내 소리만 바꿀 수 있습니다.
 

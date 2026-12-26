@@ -39,7 +39,11 @@ public final class McPingConfig {
     public static final ForgeConfigSpec.BooleanValue SMART_INFO = CLIENT_BUILDER.define("smartInfo", true);
     public static final ForgeConfigSpec.BooleanValue TRACK_ENTITIES = CLIENT_BUILDER.define("trackEntities", true);
     public static final ForgeConfigSpec.BooleanValue SHOW_LABELS = CLIENT_BUILDER.define("showLabels", true);
-    public static final ForgeConfigSpec.IntValue MARKER_SIZE = CLIENT_BUILDER.defineInRange("markerSizePercent", 100, 60, 150);
+    public static final int MIN_MARKER_SIZE = 60;
+    public static final int MAX_MARKER_SIZE = 150;
+    public static final ForgeConfigSpec.IntValue MARKER_SIZE = markerSize("markerSizePercent");
+    public static final ForgeConfigSpec.IntValue INFO_TEXT_SIZE = markerSize("infoTextSizePercent");
+    public static final ForgeConfigSpec.IntValue INFO_BOX_SIZE = markerSize("infoBoxSizePercent");
     public static final ForgeConfigSpec.IntValue OPACITY = CLIENT_BUILDER.defineInRange("markerOpacityPercent", 100, 20, 100);
     public static final ForgeConfigSpec.IntValue DURATION_MS = CLIENT_BUILDER.defineInRange("markerDurationMs", 3400, 1000, 10000);
     public static final ForgeConfigSpec.IntValue WHEEL_SIZE = CLIENT_BUILDER.defineInRange("wheelSizePercent", 100, 75, 150);
@@ -50,6 +54,10 @@ public final class McPingConfig {
     public static final ForgeConfigSpec CLIENT_SPEC = CLIENT_BUILDER.build();
 
     private McPingConfig() {
+    }
+
+    private static ForgeConfigSpec.IntValue markerSize(String key) {
+        return CLIENT_BUILDER.defineInRange(key, 100, MIN_MARKER_SIZE, MAX_MARKER_SIZE);
     }
 
     private static List<ForgeConfigSpec.EnumValue<PingType>> wheelSlots() {

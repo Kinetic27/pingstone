@@ -106,10 +106,15 @@ final class PingVisuals {
             return;
         }
         Component label = style.labels() ? Component.translatable("marker.mcping.label", sender, Math.round(p.distance())) : Component.empty();
-        boolean block = !name.isEmpty() && !target.icon().isEmpty();
-        int padding = block ? 18 : 0;
-        int w = Math.max(font.width(label), font.width(name)) + padding + 8;
-        int h = !name.isEmpty() && style.labels() ? 24 : block ? 20 : 14;
+        boolean hasIcon = !name.isEmpty() && !target.icon().isEmpty();
+        boolean twoLines = !name.isEmpty() && style.labels();
+        float textScale = style.textSize() / 100.0F;
+        float boxScale = style.boxSize() / 100.0F;
+        // Only the item and margins follow the box slider. Reserve space for the actual text at any scale.
+        int itemSpace = hasIcon ? Math.round(18 * boxScale) : 0;
+        int w = (int) Math.ceil(Math.max(font.width(label), font.width(name)) * textScale) + itemSpace + Math.round(8 * boxScale);
+        float textHeight = (twoLines ? 18 : 8) * textScale;
+        int h = (int) Math.ceil(Math.max(textHeight + 6 * boxScale, hasIcon ? 20 * boxScale : 0));
         if (w > g.guiWidth()) {
             return;
         }
@@ -125,16 +130,23 @@ final class PingVisuals {
             if (labels.stream().noneMatch(box::intersects)) {
                 labels.add(box);
                 g.fill(left, top, left + w, top + h, tint(0xFF05111A, opacity * 0.8F));
-                int center = left + (w + padding) / 2;
-                if (block && opacity > 0.10F) {
-                    g.fakeItem(target.icon(), left + 3, top + h / 2 - 8);
+                if (hasIcon && opacity > 0.10F) {
+                    g.pose().pushMatrix();
+                    g.pose().translate(left + 3 * boxScale, top + h / 2.0F - 8 * boxScale);
+                    g.pose().scale(boxScale);
+                    g.fakeItem(target.icon(), 0, 0);
+                    g.pose().popMatrix();
                 }
+                g.pose().pushMatrix();
+                g.pose().translate(left + (w + itemSpace) / 2, top + h / 2.0F);
+                g.pose().scale(textScale);
                 if (!name.isEmpty()) {
-                    g.centeredText(font, name, center, top + (style.labels() ? 3 : h / 2 - 4), tint(0xFFFFE4A3, opacity));
+                    g.centeredText(font, name, 0, twoLines ? -9 : -4, tint(0xFFFFE4A3, opacity));
                 }
                 if (style.labels()) {
-                    g.centeredText(font, label, center, top + h - 11, tint(0xFFFFFFFF, opacity));
+                    g.centeredText(font, label, 0, twoLines ? 1 : -4, tint(0xFFFFFFFF, opacity));
                 }
+                g.pose().popMatrix();
                 return;
             }
             top += below ? h + 2 : -h - 2;

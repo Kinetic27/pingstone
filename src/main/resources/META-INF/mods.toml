@@ -4,12 +4,12 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="mcping"
-version="2.1.2"
+version="2.1.3"
 displayName="Pingstone"
 authors="kinetic27"
 displayURL="https://github.com/Kinetic27/pingstone"
 logoFile="pingstone.png"
-description='''Mark blocks, creatures and meeting points for your teammates. Tap Z to ping, hold Z for the wheel, or press F9 for settings. Rebind both keys under Pingstone in Key Binds. Install on the server and every client.'''
+description='''Mark blocks, dropped items, creatures and meeting points for your teammates. Tap V to ping, hold V for the wheel, or press F9 for settings. Rebind both keys under Pingstone in Key Binds. Install on the server and every client.'''
 
 [[dependencies.mcping]]
     modId="forge"

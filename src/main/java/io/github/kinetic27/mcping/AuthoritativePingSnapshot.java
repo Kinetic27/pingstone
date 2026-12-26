@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -45,8 +46,10 @@ final class AuthoritativePingSnapshot {
         double closest = Double.POSITIVE_INFINITY;
         for (Entity candidate : sender.level().getEntities(sender, searchBounds, e -> canTarget(sender, e))) {
             AABB bounds = candidate.getBoundingBox();
-            double distance = visibleHitDistanceSq(eye, visibleEnd, bounds);
-            if (distance < closest) {
+            boolean drop = candidate instanceof ItemEntity;
+            double distance = visibleHitDistanceSq(eye, visibleEnd, bounds, drop);
+            // The bobbing model can extend past cover. Never lock a hidden stack through its expanded bounds.
+            if (distance < closest && (!drop || firstBlock(sender, eye, bounds.getCenter()) == null)) {
                 closest = distance;
                 target = candidate;
             }
@@ -82,12 +85,17 @@ final class AuthoritativePingSnapshot {
     }
 
     private static boolean canTarget(ServerPlayer sender, Entity entity) {
-        return entity.isAlive() && entity.isPickable() && !entity.isSpectator() && !entity.isInvisibleTo(sender);
+        return entity.isAlive() && !entity.isSpectator() && !entity.isInvisibleTo(sender)
+            && (entity instanceof ItemEntity drop ? !drop.getItem().isEmpty() : entity.isPickable());
     }
 
-    static double visibleHitDistanceSq(Vec3 eye, Vec3 visibleEnd, AABB bounds) {
+    static double visibleHitDistanceSq(Vec3 eye, Vec3 visibleEnd, AABB bounds, boolean droppedItem) {
         if (eye.distanceToSqr(bounds.getCenter()) > MAX_DISTANCE_SQ) {
             return Double.POSITIVE_INFINITY;
+        }
+        // Dropped items spin and float above their quarter-block physics box.
+        if (droppedItem) {
+            bounds = bounds.inflate(0.125D, 0, 0.125D).expandTowards(0, 0.375D, 0);
         }
         if (bounds.contains(eye)) {
             return 0.0D;

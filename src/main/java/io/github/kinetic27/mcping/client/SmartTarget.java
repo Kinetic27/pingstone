@@ -6,6 +6,7 @@ import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -24,7 +25,7 @@ final class SmartTarget {
     private static final Pattern UNSAFE_TEXT = Pattern.compile("§.?|[\\p{Cc}\\p{Cf}\\p{Cs}\\p{Zl}\\p{Zp}]");
 
     private final Vec3 origin;
-    private final ItemStack icon;
+    private ItemStack icon = ItemStack.EMPTY;
     private Component name = Component.empty();
     private PingTarget.TrackedEntity tracked;
     private Vec3 position;
@@ -35,13 +36,12 @@ final class SmartTarget {
     SmartTarget(PingTarget target, Vec3 origin) {
         this.origin = origin;
         this.position = origin;
-        ItemStack stack = ItemStack.EMPTY;
         if (target instanceof PingTarget.Block block) {
             Block value = BuiltInRegistries.BLOCK.getOptional(block.id()).orElse(null);
             if (value != null) {
                 name = value.getName();
                 if (value.asItem() != Items.AIR) {
-                    stack = value.asItem().getDefaultInstance();
+                    icon = value.asItem().getDefaultInstance();
                 }
             }
         } else if (target instanceof PingTarget.TrackedEntity entity) {
@@ -50,21 +50,20 @@ final class SmartTarget {
                 tracked = entity;
             });
         }
-        icon = stack;
     }
 
     Vec3 position(LocalPlayer viewer, float partialTick, boolean trackEntities) {
-        if (!trackEntities) {
-            return origin;
-        }
-        if (tracked == null) {
-            return position;
+        if (tracked == null || (!trackEntities && currentCenter != null)) {
+            return trackEntities ? position : origin;
         }
 
         Entity entity = viewer.level().getEntity(tracked.id());
+        if (!trackEntities && !(entity instanceof ItemEntity)) {
+            return origin;
+        }
         if (entity == null || entity.level() != viewer.level() || !entity.isAlive() || entity.isSpectator()
                 || !tracked.uuid().equals(entity.getUUID()) || !tracked.type().equals(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()))
-                || entity.isInvisibleTo(viewer)) {
+                || entity.isInvisibleTo(viewer) || (entity instanceof ItemEntity drop && drop.getItem().isEmpty())) {
             tracked = null;
             return position;
         }
@@ -79,6 +78,11 @@ final class SmartTarget {
             }
             if (currentCenter == null) {
                 resolveName(entity);
+                if (!trackEntities) {
+                    // Identify a visible drop once, but leave the pin at its original position.
+                    tracked = null;
+                    return origin;
+                }
             }
             previousCenter = currentCenter != null && sampledTick + 1 == viewer.tickCount
                     && currentCenter.distanceToSqr(center) <= 16.0D ? currentCenter : center;
@@ -90,11 +94,17 @@ final class SmartTarget {
     }
 
     private void resolveName(Entity entity) {
-        Component label = entity instanceof Player ? entity.getName() : entity.getCustomName();
+        Component label;
+        if (entity instanceof ItemEntity drop) {
+            icon = drop.getItem().copy();
+            label = icon.getHoverName();
+        } else {
+            label = entity instanceof Player ? entity.getName() : entity.getCustomName();
+        }
         if (label != null) {
             String plain = UNSAFE_TEXT.matcher(label.getString(64)).replaceAll("").strip();
             if (!plain.isBlank()) {
-                name = Component.literal(plain);
+                name = Component.literal(icon.getCount() > 1 ? plain + " ×" + icon.getCount() : plain);
             }
         }
     }

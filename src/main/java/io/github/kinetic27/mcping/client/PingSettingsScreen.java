@@ -1,5 +1,6 @@
 package io.github.kinetic27.mcping.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.kinetic27.mcping.McPingConfig;
 import io.github.kinetic27.mcping.PingNetwork;
 import io.github.kinetic27.mcping.PingRules;
@@ -15,6 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.client.settings.KeyModifier;
 import net.minecraftforge.network.PacketDistributor;
 
 import java.util.ArrayList;
@@ -29,6 +31,7 @@ final class PingSettingsScreen extends Screen {
     private enum Page { DISPLAY, SOUND, WHEEL, SERVER }
 
     private static final int HEIGHT = 230;
+    private static final int WHEEL_CENTER_Y = 55;
     private static final int GOLD = 0xFFFFD98F;
     private static final int AQUA = 0xFF7CE5EA;
     private static final List<PingType> SOUNDS = List.of(PingType.values());
@@ -143,17 +146,29 @@ final class PingSettingsScreen extends Screen {
     }
 
     private void displayControls() {
-        slider(split, bodyY, right - split, "marker_size", draft.size, 60, 150, 1, PingSettingsScreen::percent, v -> draft.size = v);
-        slider(split, bodyY + 20, right - split, "opacity", draft.opacity, 20, 100, 1, PingSettingsScreen::percent, v -> draft.opacity = v);
-        slider(split, bodyY + 40, right - split, "duration", draft.durationMs, 1000, 10000, 100,
+        // Leave room for the two-line sample with both scales at 150%.
+        split = Math.max(split, left + 152);
+        int w = right - split;
+        int row = 19;
+        sizeSlider(bodyY, "marker_size", draft.size, v -> draft.size = v);
+        sizeSlider(bodyY + row, "info_text_size", draft.textSize, v -> draft.textSize = v);
+        sizeSlider(bodyY + 2 * row, "info_box_size", draft.boxSize, v -> draft.boxSize = v);
+        slider(split, bodyY + 3 * row, w, "duration", draft.durationMs, 1000, 10000, 100,
             v -> text("seconds", String.format(Locale.ROOT, "%.1f", v / 1000.0)), v -> {
                 draft.durationMs = v;
                 previewStart = Util.getMillis();
             });
-        toggle(split, bodyY + 60, right - split, "smart", draft.smart, v -> draft.smart = v);
-        toggle(split, bodyY + 80, right - split, "track", draft.track, v -> draft.track = v);
-        toggle(split, bodyY + 100, right - split, "labels", draft.labels, v -> draft.labels = v);
-        toggle(split, bodyY + 120, right - split, "far", draft.far, v -> draft.far = v);
+        toggle(split, bodyY + 4 * row, w, "smart", draft.smart, v -> draft.smart = v);
+        toggle(split, bodyY + 5 * row, w, "track", draft.track, v -> draft.track = v);
+        toggle(split, bodyY + 6 * row, w, "labels", draft.labels, v -> draft.labels = v);
+        toggle(split, bodyY + 7 * row, w, "far", draft.far, v -> draft.far = v);
+        slider(left + 8, bodyY + 7 * row, split - left - 13, "opacity", draft.opacity, 20, 100, 1,
+            PingSettingsScreen::percent, v -> draft.opacity = v);
+    }
+
+    private void sizeSlider(int y, String key, int initial, IntConsumer change) {
+        slider(split, y, right - split, key, initial, McPingConfig.MIN_MARKER_SIZE, McPingConfig.MAX_MARKER_SIZE, 1,
+            PingSettingsScreen::percent, change);
     }
 
     private void soundControls() {
@@ -196,6 +211,18 @@ final class PingSettingsScreen extends Screen {
         }
         slider(split, bodyY + 116, right - split, "wheel_size", draft.wheelSize, 75, 150, 1,
             PingSettingsScreen::percent, v -> draft.wheelSize = v);
+        var mapping = McPingClient.ACTIVATE_KEY;
+        int keyWidth = (split - left - 15) / 2;
+        button(left + 8, bodyY + 116, keyWidth, text("default_key", mapping.getDefaultKey().getDisplayName()), () -> {
+            draft.pingKey = mapping.getDefaultKey();
+            draft.pingModifier = mapping.getDefaultKeyModifier();
+            rebuildWidgets();
+        }).active = !draft.pingKey.equals(mapping.getDefaultKey()) || draft.pingModifier != mapping.getDefaultKeyModifier();
+        button(split - 5 - keyWidth, bodyY + 116, keyWidth, text("unbind"), () -> {
+            draft.pingKey = InputConstants.UNKNOWN;
+            draft.pingModifier = KeyModifier.NONE;
+            rebuildWidgets();
+        }).active = !draft.pingKey.equals(InputConstants.UNKNOWN);
     }
 
     private void serverControls() {
@@ -263,14 +290,14 @@ final class PingSettingsScreen extends Screen {
     }
 
     private float previewScale() {
-        return Math.min(132, split - left - 14) / 192.0F;
+        return Math.min(110, split - left - 14) / 192.0F;
     }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         if (page == Page.WHEEL && event.isLeftMouse()) {
             double x = (event.x() - previewX()) / previewScale();
-            double y = (event.y() - bodyY - 68) / previewScale();
+            double y = (event.y() - bodyY - WHEEL_CENTER_Y) / previewScale();
             int selected = PingType.sector(x, y, PingVisuals.WHEEL_DEADZONE_RADIUS);
             if (selected >= 0 && Math.hypot(x, y) <= 96) {
                 slot = selected;
@@ -292,7 +319,7 @@ final class PingSettingsScreen extends Screen {
         g.fill(activeX, top + 43, activeX + tabWidth - 2, top + 45, AQUA);
         int x = previewX();
         if (page != Page.SERVER) {
-            g.fill(left + 8, bodyY - 1, split - 5, bodyY + 138, 0x66000710);
+            g.fill(left + 8, bodyY - 1, split - 5, bodyY + (page == Page.DISPLAY ? 130 : 138), 0x66000710);
         }
         switch (page) {
             case DISPLAY -> {
@@ -301,8 +328,8 @@ final class PingSettingsScreen extends Screen {
                 PingVisuals.renderWorldMarker(g, font, p, PingType.RESOURCE, "Steve", sample, draft.style(), age, new ArrayList<>());
             }
             case WHEEL -> {
-                PingVisuals.renderWheel(g, font, x, bodyY + 68, draft.layout, slot, previewScale(), false);
-                g.centeredText(font, text("wheel_hint"), center, top + 193, AQUA);
+                PingVisuals.renderWheel(g, font, x, bodyY + WHEEL_CENTER_Y, draft.layout, slot, previewScale(), false);
+                g.centeredText(font, text("wheel_hint", draft.pingKeyName()), center, top + 193, AQUA);
             }
             case SOUND -> {
                 PingVisuals.icon(g, sound, x, bodyY + 52, 52, 1.0F);
