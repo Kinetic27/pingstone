@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="mcping"
-version="2.1.1"
+version="2.1.2"
 displayName="Pingstone"
 authors="kinetic27"
 displayURL="https://github.com/Kinetic27/pingstone"

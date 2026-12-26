@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/Kinetic27/pingstone/releases/download/v2.1.1/pingstone-26.4.1-2.1.1.jar">Pingstone 2.1.1 다운로드 (.jar)</a></strong>
+  <strong><a href="https://github.com/Kinetic27/pingstone/releases/download/v2.1.2/pingstone-26.4.1-2.1.2.jar">Pingstone 2.1.2 다운로드 (.jar)</a></strong>
   &nbsp; · &nbsp; <a href="https://github.com/Kinetic27/pingstone/releases/latest">최신 릴리스</a>
   &nbsp; · &nbsp; <a href="https://files.minecraftforge.net/net/minecraftforge/forge/index_26.4.1.html">Forge 설치</a>
 </p>
@@ -58,6 +58,18 @@ CurseForge 앱에서는 해당 프로필의 `⋮` → **폴더 열기**로 `mods
 
 </details>
 
+### 소리만 바꾸기
+
+**Clear**는 인공 잔향 없이 맑고 또렷하게 만든 핑 효과음 13종입니다. **2.1.2에는 기본으로 들어 있어 ZIP을 받을 필요가 없습니다.** 다른 핑 사운드팩을 사용 중이라면 먼저 꺼 주세요.
+
+**2.1.1을 그대로 쓰는 경우** [Pingstone-Clear.zip](https://github.com/Kinetic27/pingstone/releases/download/v2.1.2/Pingstone-Clear.zip)을 받아 내 소리만 바꿀 수 있습니다.
+
+1. 게임의 **설정 → 리소스 팩 → 팩 폴더 열기**에서 ZIP을 풀지 않고 `resourcepacks/`에 넣습니다. `mods/`에 넣는 파일이 아닙니다.
+2. 원하는 사운드팩을 활성화하고 **완료**를 누릅니다. 여러 팩이 같은 핑을 바꾸면 위쪽 팩이 우선합니다.
+3. <kbd>F9</kbd> → **소리 → 미리 듣기**에서 확인하세요. 팩을 끄면 설치한 모드의 기본음으로 돌아갑니다.
+
+기존 팩도 같은 `assets/mcping/sounds/` 경로를 사용합니다. 소리만 바꾸는 경우 서버나 친구들은 따로 설치할 필요가 없습니다.
+
 ## 서버장 설정
 
 월드에 접속해 <kbd>F9</kbd> → **서버**를 엽니다. 월드 주인 또는 권한 레벨 4의 OP만 바꿀 수 있고, 다른 플레이어는 현재 값을 볼 수 있습니다.
@@ -76,7 +88,9 @@ CurseForge 앱에서는 해당 프로필의 `⋮` → **폴더 열기**로 `mods
 
 JDK 25에서 `./gradlew test build`를 실행합니다. Windows에서는 `gradlew.bat test build`를 사용하세요. 결과물은 `build/libs/`에 생성됩니다.
 
-게임용 이미지와 효과음은 이미 소스에 포함되어 있습니다. 직접 만들 때만 `tools/draw_icons.py`, `tools/draw_wheel.py`에 Pycairo가 필요합니다. `tools/draw_sounds.py`는 Python과 FFmpeg의 `libvorbis`로 효과음을 합성하며 기존 파일을 덮어쓰지 않습니다.
+`./gradlew soundPack`은 `build/distributions/Pingstone-Clear.zip`을 생성합니다. 일반 빌드에도 포함됩니다. ZIP에는 팩 정보, 아이콘, 게임에서 사용하는 OGG만 들어갑니다.
+
+이미지와 효과음이 포함되어 있어 빌드에 Python은 필요하지 않습니다. 소리를 직접 합성하려면 Python 3, NumPy, SciPy, FFmpeg(`libvorbis`)를 설치한 뒤 `python3 tools/draw_sounds.py build/new-sounds`를 실행합니다. 외부 음원 없이 발진기와 고정 시드 잡음으로 생성하며, 기존 OGG가 있는 디렉터리는 덮어쓰지 않습니다. 아이콘과 휠 생성 도구에는 Pycairo가 필요합니다.
 
 </details>
 

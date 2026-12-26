@@ -5,7 +5,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
-version = '2.1.1'
+version = '2.1.2'
 group = 'io.github.kinetic27.mcping'
 base.archivesName = 'pingstone-26.4.1'
 
@@ -58,4 +58,19 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+def soundPack = tasks.register('soundPack', Zip) {
+    group = 'distribution'
+    description = 'Package the 13 ping sounds as an optional client resource pack.'
+    archiveFileName = 'Pingstone-Clear.zip'
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from('src/soundPack')
+    from('src/main/resources') {
+        include 'assets/mcping/sounds/*.ogg'
+    }
+}
+
+tasks.named('assemble') {
+    dependsOn soundPack
 }
